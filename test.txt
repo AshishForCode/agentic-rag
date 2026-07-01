@@ -1,0 +1,7 @@
+Retrieval-Augmented Generation (RAG) is an AI framework for retrieving facts from an external knowledge base to ground Large Language Models (LLMs) on the most accurate, up-to-date information and to give users insight into the LLM's generative process.
+
+RAG has two main phases:
+1. Retrieval: where the system searches an external datasource for documents matching the user query.
+2. Generation: where the system passes the retrieved documents and user query to an LLM to synthesize a final response.
+
+LearnRAG is an educational tool designed to help students visualize these steps.

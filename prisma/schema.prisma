@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  sessions Session[]
+  progress LearningProgress[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LearningProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  stepName    String   // "chunking" | "embedding" | "retrieval" | "generation"
+  completedAt DateTime @default(now())
+  metadata    String?  // JSON string with step-specific data
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
